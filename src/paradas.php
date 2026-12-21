@@ -31,13 +31,30 @@ if (!empty($_GET['nombre'])) {
     $params[] = '%' . $_GET['nombre'] . '%';
 }
 
-$sql .= ' ORDER BY id_parada';
+$pagina     = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
+$por_pagina = isset($_GET['por_pagina']) ? (int) $_GET['por_pagina'] : 50;
+
+if ($pagina < 1 || $por_pagina < 1 || $por_pagina > 200) {
+    responder(['error' => 'pagina tiene que ser 1 o más, y por_pagina entre 1 y 200'], 400);
+}
+
+$stmt = $pdo->prepare(str_replace('SELECT *', 'SELECT COUNT(*)', $sql));
+$stmt->execute($params);
+$total = (int) $stmt->fetchColumn();
+
+$total_paginas = (int) ceil($total / $por_pagina);
+$offset = ($pagina - 1) * $por_pagina;
+
+$sql .= " ORDER BY id_parada LIMIT $por_pagina OFFSET $offset";
 
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $paradas = $stmt->fetchAll();
 
 responder([
-    'total'   => count($paradas),
-    'paradas' => $paradas,
+    'total'         => $total,
+    'pagina'        => $pagina,
+    'por_pagina'    => $por_pagina,
+    'total_paginas' => $total_paginas,
+    'paradas'       => $paradas,
 ]);
