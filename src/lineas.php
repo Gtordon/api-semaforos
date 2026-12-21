@@ -2,7 +2,7 @@
 require 'conexion.php';
 
 $stmt = $pdo->query('SELECT lineas FROM paradas WHERE lineas IS NOT NULL');
-$filas = $stmt->fetchALL();
+$filas = $stmt->fetchAll();
 
 $contador = [];
 

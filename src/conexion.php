@@ -19,5 +19,5 @@ try{
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
 }catch(PDOException $e){
-    responder(['error' => 'Error, no se pudo conectar a la base de datos: '], 500);
+    responder(['error' => 'No se pudo conectar a la base de datos'], 500);
 }

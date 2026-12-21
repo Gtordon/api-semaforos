@@ -64,6 +64,6 @@ foreach ($datos['features'] as $feature) {
 $pdo->commit();
 
 responder([
-    'mensaje' => 'Se han importado correctamente ',
+    'mensaje' => 'Paradas importadas correctamente',
     'importadas' => $importadas,
 ]);
